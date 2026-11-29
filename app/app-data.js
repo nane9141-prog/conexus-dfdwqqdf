@@ -108,6 +108,15 @@
   }
   APP.maskName = maskName;
 
+  /* 박*연(699) — 실제 삼부아파트(여의도동 30-3 · 국제금융로7길 15) 자리에 고정 */
+  var SAMBU_I = 699;
+  var SAMBU_ADDR = {
+    zip: '07331',
+    full: '서울특별시 영등포구 국제금융로7길 15 삼부아파트 101동 102호',
+    short: '서울특별시 영등포구 여의도동',
+    lat: 37.52645, lng: 126.92993
+  };
+
   /* 순번에서 뽑는 난수 — 같은 순번이면 늘 같은 값 */
   function rnd(i, salt) {
     var x = Math.sin((i + 1) * 9301 + (salt || 0) * 49297) * 233280;
@@ -117,6 +126,7 @@
 
   function addrOf(i) {
     if (i === TARGET) return TARGET_ADDR;
+    if (i === SAMBU_I) return SAMBU_ADDR;
     /* 담당 구역(여의도 일대) 65% · 전국 35% — 지도를 당겨 보면 전국 분포가 보인다 */
     var far = rnd(i, 21) >= 0.65;
     if (far) {
@@ -338,7 +348,7 @@
     org: (CX.meeting && CX.meeting.org) || '큐더스전자', camp: 'c1',
     sex: '여성', born: '1999-08-01', age: 26, tel: '',
     zip: '07335', addr: '서울특별시 영등포구 여의대로 108 페어몬트 앰배서더 서울',
-    area: '서울특별시 영등포구 여의도동', lat: 37.52566, lng: 126.92665,
+    area: '서울특별시 영등포구 여의도동', lat: 37.52630, lng: 126.92966,
     gb: '개인', bld: '집합건물',
     live: { k: 'high', nm: '거주 가능성 높음' }, st: 'plan',
     memo: '', visit: '', at: '', more: 0
