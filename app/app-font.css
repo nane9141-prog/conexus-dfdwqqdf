@@ -1,267 +1,267 @@
-/* app-font.css — 앱 전체 글씨를 1.15배로 키운다.
+/* app-font.css — 앱 전체 글씨를 1.25배로 키운다.
    app.css 는 손대지 않고, 같은 셀렉터로 글자 크기만 덮어쓴다.
    되돌리려면 index.html 에서 이 파일만 빼면 된다. */
-body{font-size:16.1px}
+body{font-size:17.5px}
 /* 타이틀은 아이콘 개수와 상관없이 늘 화면 가운데 */
-.tb h1{font-size:19.5px}
-.tb .ic i{font-size:25.3px}
-.tabbar button{font-size:11.5px}
-.tabbar button i{font-size:32.2px}
+.tb h1{font-size:21.2px}
+.tb .ic i{font-size:27.5px}
+.tabbar button{font-size:12.5px}
+.tabbar button i{font-size:35px}
 /* ── 버튼 ─────────────────────────────────────── */
-.btn{font-size:18.4px}
-.btn.sm{font-size:16.1px}
+.btn{font-size:20px}
+.btn.sm{font-size:17.5px}
 /* ── 배지 ─────────────────────────────────────── */
-.bg{font-size:12.6px}
-.lg h2{font-size:25.3px}
-.lg .sub{font-size:17.2px}
-.lg #lgJoin{font-size:18.4px}
+.bg{font-size:13.8px}
+.lg h2{font-size:27.5px}
+.lg .sub{font-size:18.8px}
+.lg #lgJoin{font-size:20px}
 /* 계정이 있으신가요? — 가운데 글자, 양쪽 선 */
-.lg .sep{font-size:14.9px}
-.lg .fld label{font-size:16.1px}
-.lg .pw .eye i{font-size:23px}
-.lg .row{font-size:14.9px}
-.lg .row .lk button{font-size:14.9px}
-.lg #lgGo{font-size:18.4px}
-.lg .hint{font-size:13.8px}
-.chipsrch i{font-size:19.5px}
-.chip{font-size:16.1px}
-.chip i{font-size:17.2px}
-.chip .x i{font-size:16.1px}
-.chip.act i{font-size:18.4px}
-.srch i{font-size:20.7px}
-.srch .clr i{font-size:20.7px}
-.lsmeta{font-size:14.9px}
-.card .l1 .nm{font-size:21.8px}
-.card .bkm i{font-size:21.8px}
+.lg .sep{font-size:16.2px}
+.lg .fld label{font-size:17.5px}
+.lg .pw .eye i{font-size:25px}
+.lg .row{font-size:16.2px}
+.lg .row .lk button{font-size:16.2px}
+.lg #lgGo{font-size:20px}
+.lg .hint{font-size:15px}
+.chipsrch i{font-size:21.2px}
+.chip{font-size:17.5px}
+.chip i{font-size:18.8px}
+.chip .x i{font-size:17.5px}
+.chip.act i{font-size:20px}
+.srch i{font-size:22.5px}
+.srch .clr i{font-size:22.5px}
+.lsmeta{font-size:16.2px}
+.card .l1 .nm{font-size:23.8px}
+.card .bkm i{font-size:23.8px}
 /* 상태 뱃지 — 카드 우측 상단, 크게 */
-.card .stb{font-size:14.9px}
-.card .sh{font-size:17.2px}
-.card .tags .tg{font-size:13.8px}
-.card .c-ad .zp .z{font-size:14.9px}
-.card .c-ad .cp i{font-size:17.2px}
-.card .c-ad .lv{font-size:13.8px}
-.card .c-ad .tx{font-size:14.9px}
-.empty{font-size:16.1px}
-.empty i{font-size:46px}
-.mapctl button i{font-size:23px}
-.mapnear .fbtn{font-size:17.2px}
-.herebtn{font-size:14.9px}
-.herebtn i{font-size:17.2px}
-.upin .nm{font-size:13.8px}
-.sheetup .sh-h b{font-size:18.4px}
+.card .stb{font-size:16.2px}
+.card .sh{font-size:18.8px}
+.card .tags .tg{font-size:15px}
+.card .c-ad .zp .z{font-size:16.2px}
+.card .c-ad .cp i{font-size:18.8px}
+.card .c-ad .lv{font-size:15px}
+.card .c-ad .tx{font-size:16.2px}
+.empty{font-size:17.5px}
+.empty i{font-size:50px}
+.mapctl button i{font-size:25px}
+.mapnear .fbtn{font-size:18.8px}
+.herebtn{font-size:16.2px}
+.herebtn i{font-size:18.8px}
+.upin .nm{font-size:15px}
+.sheetup .sh-h b{font-size:20px}
 /* 키가 없어 기본 지도로 떨어졌을 때 잠깐 뜨는 안내 */
-.mapnote{font-size:13.8px}
-.mapnote i{font-size:17.2px}
-.acc .hd .t{font-size:18.4px}
-.acc .hd .s{font-size:14.9px}
-.acc .hd .cv i{font-size:20.7px}
-.opt2{font-size:16.1px}
-.fsel,.finp{font-size:16.1px}
-.corow.on i{font-size:20.7px}
-.drng .lb{font-size:13.8px}
-.drng .lb b{font-size:14.9px}
-.fnote{font-size:13.8px}
-.unit>span{font-size:14.9px}
-.seg2 button{font-size:14.9px}
-.rng .lb{font-size:13.8px}
-.corow{font-size:17.2px}
-.coclr{font-size:14.9px}
-.coclr i{font-size:17.2px}
-.dt-hd .nm{font-size:25.3px}
-.sect h3{font-size:17.2px}
-.sect h3 button{font-size:14.9px}
-.kv{font-size:16.1px}
-.kv .k{font-size:14.9px}
-.kv .v .sub{font-size:13.8px}
-.memo{font-size:14.9px}
-.maplinks a{font-size:14.9px}
-.maplinks a i{font-size:18.4px}
-.dt-ft .btn{font-size:18.4px}
-.hist .h .c .t{font-size:14.9px}
-.hist .h .c .s{font-size:13.8px}
-.cmp .l1 .co{font-size:17.2px}
-.cmp .tm{font-size:14.9px}
-.cmp .g .lb{font-size:13.8px}
-.cmp .g .vl{font-size:20.7px}
-.cmp .g .vl small{font-size:13.8px}
-.cmp .g .gl{font-size:12.6px}
-.gauge .pc{font-size:18.4px}
-.gauge .pc small{font-size:11.5px}
-.cmp .due{font-size:13.8px}
-.cmp .due i{font-size:17.2px}
-.segs button{font-size:17.2px}
-.nw .t{font-size:17.2px}
-.nw .x{font-size:14.9px}
-.nw .d{font-size:13.8px}
-.nw>i{font-size:20.7px}
-.prof .av{font-size:27.6px}
-.prof .c .nm{font-size:19.5px}
-.prof .c .id{font-size:14.9px}
-.prof>i{font-size:20.7px}
-.grp .gh{font-size:13.8px}
-.li{font-size:17.2px}
-.li>i:first-child{font-size:21.8px}
-.li .r{font-size:14.9px}
-.li>i:last-child{font-size:18.4px}
-.ver{font-size:13.8px}
-.ov .bh b{font-size:19.5px}
-.ov .bb{font-size:16.1px}
-.opt{font-size:17.2px}
-#toast .t{font-size:14.9px}
-.dt-hd .nm{font-size:25.3px}
-.dt-hd .bkm i{font-size:23px}
-.dt-hd .stb{font-size:14.9px}
+.mapnote{font-size:15px}
+.mapnote i{font-size:18.8px}
+.acc .hd .t{font-size:20px}
+.acc .hd .s{font-size:16.2px}
+.acc .hd .cv i{font-size:22.5px}
+.opt2{font-size:17.5px}
+.fsel,.finp{font-size:17.5px}
+.corow.on i{font-size:22.5px}
+.drng .lb{font-size:15px}
+.drng .lb b{font-size:16.2px}
+.fnote{font-size:15px}
+.unit>span{font-size:16.2px}
+.seg2 button{font-size:16.2px}
+.rng .lb{font-size:15px}
+.corow{font-size:18.8px}
+.coclr{font-size:16.2px}
+.coclr i{font-size:18.8px}
+.dt-hd .nm{font-size:27.5px}
+.sect h3{font-size:18.8px}
+.sect h3 button{font-size:16.2px}
+.kv{font-size:17.5px}
+.kv .k{font-size:16.2px}
+.kv .v .sub{font-size:15px}
+.memo{font-size:16.2px}
+.maplinks a{font-size:16.2px}
+.maplinks a i{font-size:20px}
+.dt-ft .btn{font-size:20px}
+.hist .h .c .t{font-size:16.2px}
+.hist .h .c .s{font-size:15px}
+.cmp .l1 .co{font-size:18.8px}
+.cmp .tm{font-size:16.2px}
+.cmp .g .lb{font-size:15px}
+.cmp .g .vl{font-size:22.5px}
+.cmp .g .vl small{font-size:15px}
+.cmp .g .gl{font-size:13.8px}
+.gauge .pc{font-size:20px}
+.gauge .pc small{font-size:12.5px}
+.cmp .due{font-size:15px}
+.cmp .due i{font-size:18.8px}
+.segs button{font-size:18.8px}
+.nw .t{font-size:18.8px}
+.nw .x{font-size:16.2px}
+.nw .d{font-size:15px}
+.nw>i{font-size:22.5px}
+.prof .av{font-size:30px}
+.prof .c .nm{font-size:21.2px}
+.prof .c .id{font-size:16.2px}
+.prof>i{font-size:22.5px}
+.grp .gh{font-size:15px}
+.li{font-size:18.8px}
+.li>i:first-child{font-size:23.8px}
+.li .r{font-size:16.2px}
+.li>i:last-child{font-size:20px}
+.ver{font-size:15px}
+.ov .bh b{font-size:21.2px}
+.ov .bb{font-size:17.5px}
+.opt{font-size:18.8px}
+#toast .t{font-size:16.2px}
+.dt-hd .nm{font-size:27.5px}
+.dt-hd .bkm i{font-size:25px}
+.dt-hd .stb{font-size:16.2px}
 /* 정보 줄 */
-.dt-kv{font-size:16.1px}
-.dt-kv .k{font-size:16.1px}
+.dt-kv{font-size:17.5px}
+.dt-kv .k{font-size:17.5px}
 /* 연락처 등록 버튼 */
-.telbtn{font-size:14.9px}
-.telval .ed{font-size:13.8px}
-.adbox .z{font-size:14.9px}
-.adbox .z .cp i{font-size:17.2px}
-.adbox .z .more{font-size:13.8px}
-.adbox .tx{font-size:14.9px}
-.dsec .h b{font-size:18.4px}
-.mbtn{font-size:14.9px}
-.mbtn i{font-size:17.2px}
-.memo-c .t b{font-size:16.1px}
-.memo-c .t span{font-size:14.9px}
-.memo-c .t .del i{font-size:19.5px}
-.memo-c .x{font-size:16.1px}
-.memo-empty{font-size:16.1px}
-.memo-empty i{font-size:39.1px}
-.tellead{font-size:17.2px}
-.telfld input{font-size:19.5px}
-.telfld .clr i{font-size:23px}
-.telagree .t{font-size:14.9px}
-.telagree .more{font-size:13.8px}
-.telok{font-size:18.4px}
-.kpad button b{font-size:28.7px}
-.kpad button s{font-size:11.5px}
-.kpad button.bs i{font-size:27.6px}
+.telbtn{font-size:16.2px}
+.telval .ed{font-size:15px}
+.adbox .z{font-size:16.2px}
+.adbox .z .cp i{font-size:18.8px}
+.adbox .z .more{font-size:15px}
+.adbox .tx{font-size:16.2px}
+.dsec .h b{font-size:20px}
+.mbtn{font-size:16.2px}
+.mbtn i{font-size:18.8px}
+.memo-c .t b{font-size:17.5px}
+.memo-c .t span{font-size:16.2px}
+.memo-c .t .del i{font-size:21.2px}
+.memo-c .x{font-size:17.5px}
+.memo-empty{font-size:17.5px}
+.memo-empty i{font-size:42.5px}
+.tellead{font-size:18.8px}
+.telfld input{font-size:21.2px}
+.telfld .clr i{font-size:25px}
+.telagree .t{font-size:16.2px}
+.telagree .more{font-size:15px}
+.telok{font-size:20px}
+.kpad button b{font-size:31.2px}
+.kpad button s{font-size:12.5px}
+.kpad button.bs i{font-size:30px}
 /* ═══ 전체 주소 ═════════════════════════════════════════════ */
-.admeta{font-size:14.9px}
-.admeta .srt i{font-size:17.2px}
-.adrow .z b{font-size:14.9px}
-.adrow .z .cp i{font-size:17.2px}
-.adrow .z .lv{font-size:13.8px}
-.adrow .tx{font-size:14.9px}
-.adrow .tag{font-size:12.6px}
-.cmp2 .co{font-size:24.1px}
-.cmp2 .dd{font-size:14.9px}
-.cmp2 .tm{font-size:16.1px}
-.cmp2 .r{font-size:14.9px}
-.cmp2 .arc .pct{font-size:21.8px}
-.cmp2 .due2{font-size:13.8px}
-.pf-av i{font-size:59.8px}
-.pf-nm{font-size:24.1px}
-.pf-since{font-size:16.1px}
-.pf-tier{font-size:13.8px}
-.pf-stats .s .k{font-size:14.9px}
-.pf-stats .s .v{font-size:27.6px}
-.pf-lb{font-size:14.9px}
-.pf-row .k{font-size:14.9px}
-.pf-row .v{font-size:18.4px}
-.pf-row .go{font-size:14.9px}
-.pf-row .go i{font-size:17.2px}
-.pf-org b{font-size:19.5px}
-.pf-org div{font-size:14.9px}
-.pf-quit{font-size:14.9px}
-.strow{font-size:17.2px}
-.pxh{font-size:24.1px}
-.pxd{font-size:16.1px}
-.agall .t{font-size:18.4px}
-.agrow .t{font-size:16.1px}
-.agrow .go i{font-size:18.4px}
-.agitem .nm{font-size:16.1px}
-.agitem .ch button{font-size:16.1px}
-.signbox .ph{font-size:16.1px}
-.signbar button{font-size:14.9px}
-.signbar button i{font-size:17.2px}
+.admeta{font-size:16.2px}
+.admeta .srt i{font-size:18.8px}
+.adrow .z b{font-size:16.2px}
+.adrow .z .cp i{font-size:18.8px}
+.adrow .z .lv{font-size:15px}
+.adrow .tx{font-size:16.2px}
+.adrow .tag{font-size:13.8px}
+.cmp2 .co{font-size:26.2px}
+.cmp2 .dd{font-size:16.2px}
+.cmp2 .tm{font-size:17.5px}
+.cmp2 .r{font-size:16.2px}
+.cmp2 .arc .pct{font-size:23.8px}
+.cmp2 .due2{font-size:15px}
+.pf-av i{font-size:65px}
+.pf-nm{font-size:26.2px}
+.pf-since{font-size:17.5px}
+.pf-tier{font-size:15px}
+.pf-stats .s .k{font-size:16.2px}
+.pf-stats .s .v{font-size:30px}
+.pf-lb{font-size:16.2px}
+.pf-row .k{font-size:16.2px}
+.pf-row .v{font-size:20px}
+.pf-row .go{font-size:16.2px}
+.pf-row .go i{font-size:18.8px}
+.pf-org b{font-size:21.2px}
+.pf-org div{font-size:16.2px}
+.pf-quit{font-size:16.2px}
+.strow{font-size:18.8px}
+.pxh{font-size:26.2px}
+.pxd{font-size:17.5px}
+.agall .t{font-size:20px}
+.agrow .t{font-size:17.5px}
+.agrow .go i{font-size:20px}
+.agitem .nm{font-size:17.5px}
+.agitem .ch button{font-size:17.5px}
+.signbox .ph{font-size:17.5px}
+.signbar button{font-size:16.2px}
+.signbar button i{font-size:18.8px}
 /* 약관 동의 — 본문에는 입구만 둔다 */
-.agstub{font-size:16.1px}
-.agstub i{font-size:20.7px}
-.doc .dt{font-size:18.4px}
-.doc .dr{font-size:15.5px}
-.doc .dp{font-size:14.4px}
-.doc .dsign .lb{font-size:12.6px}
-.doc .dsign .ph2{font-size:15.5px}
-.doc .dsign .ph2 i{font-size:19.5px}
-.camscr .ct{font-size:18.4px}
-.camscr .cguide{font-size:15.5px}
-.vfy .h{font-size:19.5px}
-.vfy .d{font-size:16.1px}
-.vfy .bx .bt{font-size:15.5px}
-.vfy .bx .r{font-size:14.9px}
-.camwrap .hint{font-size:13.8px}
-.camwrap .off{font-size:14.9px}
-.camwrap .off i{font-size:39.1px}
-.cambar .alt{font-size:14.9px}
-.camdone{font-size:14.9px}
-.camdone i{font-size:19.5px}
-.pxdone .ic i{font-size:48.3px}
-.pxdone h3{font-size:24.1px}
-.pxdone p{font-size:16.1px}
-.pxsum .r{font-size:14.9px}
-.hsday{font-size:14.9px}
-.hscard .t b{font-size:17.2px}
-.hscard .t .stb{font-size:13.8px}
-.hscard .x{font-size:16.1px}
-.strsn .lb{font-size:14.9px}
-.strsn .chips2 button{font-size:14.9px}
-.ov .bh .bk2 i{font-size:23px}
-.qgrp .q{font-size:17.2px}
-.qopt{font-size:16.1px}
-.vsnote{font-size:13.8px}
-.vsform .fld2 label{font-size:14.9px}
-.stl-mo button{font-size:19.5px}
-.stl-mo .m{font-size:18.4px}
-.stl-sum .st{font-size:16.1px}
-.stl-sum .dt{font-size:14.9px}
-.stl-sum .amt{font-size:32.2px}
-.stl-sum .sub{font-size:14.9px}
-.stl-row .co{font-size:13.8px}
-.stl-row .t{font-size:17.2px}
-.stl-row .d{font-size:13.8px}
-.stl-row .v{font-size:17.2px}
-.stl-empty{font-size:16.1px}
+.agstub{font-size:17.5px}
+.agstub i{font-size:22.5px}
+.doc .dt{font-size:20px}
+.doc .dr{font-size:16.9px}
+.doc .dp{font-size:15.6px}
+.doc .dsign .lb{font-size:13.8px}
+.doc .dsign .ph2{font-size:16.9px}
+.doc .dsign .ph2 i{font-size:21.2px}
+.camscr .ct{font-size:20px}
+.camscr .cguide{font-size:16.9px}
+.vfy .h{font-size:21.2px}
+.vfy .d{font-size:17.5px}
+.vfy .bx .bt{font-size:16.9px}
+.vfy .bx .r{font-size:16.2px}
+.camwrap .hint{font-size:15px}
+.camwrap .off{font-size:16.2px}
+.camwrap .off i{font-size:42.5px}
+.cambar .alt{font-size:16.2px}
+.camdone{font-size:16.2px}
+.camdone i{font-size:21.2px}
+.pxdone .ic i{font-size:52.5px}
+.pxdone h3{font-size:26.2px}
+.pxdone p{font-size:17.5px}
+.pxsum .r{font-size:16.2px}
+.hsday{font-size:16.2px}
+.hscard .t b{font-size:18.8px}
+.hscard .t .stb{font-size:15px}
+.hscard .x{font-size:17.5px}
+.strsn .lb{font-size:16.2px}
+.strsn .chips2 button{font-size:16.2px}
+.ov .bh .bk2 i{font-size:25px}
+.qgrp .q{font-size:18.8px}
+.qopt{font-size:17.5px}
+.vsnote{font-size:15px}
+.vsform .fld2 label{font-size:16.2px}
+.stl-mo button{font-size:21.2px}
+.stl-mo .m{font-size:20px}
+.stl-sum .st{font-size:17.5px}
+.stl-sum .dt{font-size:16.2px}
+.stl-sum .amt{font-size:35px}
+.stl-sum .sub{font-size:16.2px}
+.stl-row .co{font-size:15px}
+.stl-row .t{font-size:18.8px}
+.stl-row .d{font-size:15px}
+.stl-row .v{font-size:18.8px}
+.stl-empty{font-size:17.5px}
 /* ══ 정산금 지급 정보 · 계좌정보 수정 ══════════════ */
-.pay-h{font-size:16.1px}
-.pay-bx .k{font-size:14.4px}
-.pay-bx .v{font-size:18.4px}
-.pay-btn button{font-size:17.2px}
-.bk-warn{font-size:14.9px}
-.bk-warn i{font-size:20.7px}
-.bk-f .lb{font-size:15.5px}
-.bk-f select,.bk-f input{font-size:16.7px}
-.nt-g .gh{font-size:14.4px}
-.nt-row .t{font-size:17.2px}
-.nt-row .s{font-size:14.9px}
-.nc-hd .t{font-size:17.2px}
-.nc-hd .t .bg2{font-size:12.6px}
-.nc-hd .d{font-size:14.4px}
-.nc-hd > i{font-size:20.7px}
-.nc-bd{font-size:15.5px}
-.fq-s i{font-size:19.5px}
-.fq-s input{font-size:16.7px}
-.fq-c button{font-size:14.4px}
-.ftabs button{font-size:16.1px}
-.fpane .fd{font-size:14.9px}
-.fchk .r .t{font-size:17.2px}
-.bktabs button{font-size:17.2px}
-.bkempty{font-size:16.1px}
-.bkempty i{font-size:39.1px}
+.pay-h{font-size:17.5px}
+.pay-bx .k{font-size:15.6px}
+.pay-bx .v{font-size:20px}
+.pay-btn button{font-size:18.8px}
+.bk-warn{font-size:16.2px}
+.bk-warn i{font-size:22.5px}
+.bk-f .lb{font-size:16.9px}
+.bk-f select,.bk-f input{font-size:18.1px}
+.nt-g .gh{font-size:15.6px}
+.nt-row .t{font-size:18.8px}
+.nt-row .s{font-size:16.2px}
+.nc-hd .t{font-size:18.8px}
+.nc-hd .t .bg2{font-size:13.8px}
+.nc-hd .d{font-size:15.6px}
+.nc-hd > i{font-size:22.5px}
+.nc-bd{font-size:16.9px}
+.fq-s i{font-size:21.2px}
+.fq-s input{font-size:18.1px}
+.fq-c button{font-size:15.6px}
+.ftabs button{font-size:17.5px}
+.fpane .fd{font-size:16.2px}
+.fchk .r .t{font-size:18.8px}
+.bktabs button{font-size:18.8px}
+.bkempty{font-size:17.5px}
+.bkempty i{font-size:42.5px}
 /* ══ 위임장 전자문서 ══════════════════════════════ */
-.pdoc{font-size:14.4px}
-.pdoc h4{font-size:20.7px}
-.pdoc .lead{font-size:13.8px}
-.pdoc .dash{font-size:14.4px}
-.pdoc .nums>li{font-size:14.4px}
-.pdoc .sub{font-size:13.2px}
-.pdoc .ptbl th,.pdoc .ptbl td{font-size:13.2px}
-.pdoc .ptbl .mk{font-size:14.9px}
-.pdoc .sign .sr{font-size:14.4px}
-.pdoc .sbox .ph2{font-size:13.2px}
-.pdoc .sbox .ph2 i{font-size:16.1px}
+.pdoc{font-size:15.6px}
+.pdoc h4{font-size:22.5px}
+.pdoc .lead{font-size:15px}
+.pdoc .dash{font-size:15.6px}
+.pdoc .nums>li{font-size:15.6px}
+.pdoc .sub{font-size:14.4px}
+.pdoc .ptbl th,.pdoc .ptbl td{font-size:14.4px}
+.pdoc .ptbl .mk{font-size:16.2px}
+.pdoc .sign .sr{font-size:15.6px}
+.pdoc .sbox .ph2{font-size:14.4px}
+.pdoc .sbox .ph2 i{font-size:17.5px}
 /* 신분증 자동 촬영 — 안내와 셔터 플래시 */
-.camscr .camwrap .ahint{font-size:14.4px}
+.camscr .camwrap .ahint{font-size:15.6px}

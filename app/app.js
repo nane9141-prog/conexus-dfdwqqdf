@@ -1222,8 +1222,8 @@
     var q = encodeURIComponent(a.full);
     sheet({
       title: '주소를 복사했습니다',
-      body: '<div style="color:#171717;font-size:16px;font-weight:600;line-height:1.55">' + esc(a.full) + '</div>'
-        + '<div style="margin-top:6px;font-size:14px;color:#8A8F99">우편번호 ' + a.zip + '</div>'
+      body: '<div style="color:#171717;font-size:18px;font-weight:600;line-height:1.55">' + esc(a.full) + '</div>'
+        + '<div style="margin-top:6px;font-size:16px;color:#8A8F99">우편번호 ' + a.zip + '</div>'
         + '<div class="maplinks" style="margin-top:16px">'
         + '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">'
         + '<img src="assets/map-naver.png" alt="">네이버 지도</a>'
@@ -1574,14 +1574,14 @@
       var px = APP.proxyOf(CUR.i);
       sheet({
         title: '위임장',
-        body: '<div style="color:#171717;font-size:16px;line-height:1.7"><b>' + esc(CUR.name) + '</b> 님의 위임장은 검증까지 끝났습니다.<br>'
+        body: '<div style="color:#171717;font-size:18px;line-height:1.7"><b>' + esc(CUR.name) + '</b> 님의 위임장은 검증까지 끝났습니다.<br>'
           + '행사 주식 ' + cm(CUR.sh) + '주 · 처리 ' + esc(CUR.at || '-') + '</div>'
           + (px && px.sign
-              ? '<div style="margin-top:14px;font-size:14px;color:#8A8F99;font-weight:700">전자서명</div>'
+              ? '<div style="margin-top:14px;font-size:16px;color:#8A8F99;font-weight:700">전자서명</div>'
                 + '<img src="' + px.sign + '" alt="전자서명" style="width:100%;margin-top:6px;border:1px solid #E5E5E5;border-radius:12px;background:#fff">'
               : '')
           + (px && px.idImg
-              ? '<div style="margin-top:14px;font-size:14px;color:#8A8F99;font-weight:700">신분증</div>'
+              ? '<div style="margin-top:14px;font-size:16px;color:#8A8F99;font-weight:700">신분증</div>'
                 + '<img src="' + px.idImg + '" alt="신분증" style="width:100%;margin-top:6px;border-radius:12px">'
               : ''),
         foot: '<button class="btn" type="button" data-ovx>확인</button>'
@@ -2077,7 +2077,7 @@
         + (live ? '' : '<div class="due2">마감일 ' + c.due.replace(/-/g, '.') + '</div>')
         + '</div>';
     }).join('')
-      + '<div style="padding:4px 2px 24px;font-size:14px;color:#A3A3A3;line-height:1.6">'
+      + '<div style="padding:4px 2px 24px;font-size:16px;color:#A3A3A3;line-height:1.6">'
       + '위임 완료로 바꾼 건은 CONEXUS 사전 의결권 현황의 실시간 주주 확보 현황과 권유대행 KPI 에 그대로 반영됩니다.</div>';
     animArcs();
   }
@@ -2115,7 +2115,7 @@
       b.addEventListener('click', function () {
         var n = NEWS[newsSeg][+b.dataset.nw];
         sheet({ title: n.t, body: '<span class="bg ' + n.c + '">' + n.st + '</span><div style="margin-top:10px">' + esc(n.x) + '</div>'
-          + '<div style="margin-top:14px;color:#A3A3A3;font-size:14px">' + n.d + '</div>',
+          + '<div style="margin-top:14px;color:#A3A3A3;font-size:16px">' + n.d + '</div>',
           foot: '<button class="btn" type="button" data-ovx>확인</button>' });
       });
     });
@@ -2251,7 +2251,7 @@
       title: '알림 설정',
       body: '<div style="padding:2px 0 8px">' + ITEMS.map(function (it) {
         return '<div class="li" style="padding:14px 0"><span class="t"><b style="color:#171717;font-weight:600">' + it.nm + '</b>'
-          + '<div style="font-size:14px;color:#737373;margin-top:2px">' + it.s + (it.lock ? ' · 해제할 수 없습니다' : '') + '</div></span>'
+          + '<div style="font-size:16px;color:#737373;margin-top:2px">' + it.s + (it.lock ? ' · 해제할 수 없습니다' : '') + '</div></span>'
           + '<span class="sw' + (NOTI[it.k] ? ' on' : '') + (it.lock ? ' lock' : '') + '" data-nt="' + it.k + '"'
           + (it.lock ? ' data-lock="1"' : '') + '></span></div>';
       }).join('') + '</div>',
