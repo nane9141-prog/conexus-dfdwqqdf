@@ -515,6 +515,7 @@
       return d || (b.sh - a.sh);
     });
     else L.sort(function (a, b) {                       /* 거주 가능성 높은 순 — 끝난 건은 뒤로, 같으면 여의도역에서 가까운 순 */
+      if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1;   /* 고정 대상은 늘 맨 위 */
       var da = (a.st === 'done' ? 1 : 0) - (b.st === 'done' ? 1 : 0);
       if (da) return da;
       var d = (LVW[a.live.nm] == null ? 3 : LVW[a.live.nm]) - (LVW[b.live.nm] == null ? 3 : LVW[b.live.nm]);

@@ -95,6 +95,19 @@
     lat: 37.52051, lng: 126.92683
   };
 
+  /* 이름 가리기 — 괄호 안 소속은 떼고, 가운데 글자를 * 로 바꾼다.
+     한글·영문 모두 같은 규칙(두 글자는 뒷 글자, 세 글자부터는 가운데 전부). */
+  function maskOne(w) {
+    if (w.length < 2) return w;
+    if (w.length === 2) return w.charAt(0) + '*';
+    return w.charAt(0) + new Array(w.length - 1).join('*') + w.charAt(w.length - 1);
+  }
+  function maskName(nm) {
+    var t = String(nm || '').replace(/\s*[(（][^)）]*[)）]\s*/g, ' ').trim();
+    return t.split(/\s+/).map(maskOne).join(' ');
+  }
+  APP.maskName = maskName;
+
   /* 순번에서 뽑는 난수 — 같은 순번이면 늘 같은 값 */
   function rnd(i, salt) {
     var x = Math.sin((i + 1) * 9301 + (salt || 0) * 49297) * 233280;
@@ -269,7 +282,7 @@
       /* 위임을 받았다는 건 그 자리에서 본인을 만났다는 뜻이라 거주가 확인된 것으로 본다 */
       if (st === 'done') lv = { k: 'high', nm: '거주 가능성 높음' };
       return {
-        i: r.i, name: r.nm, sh: r.sh, rt: r.rt,
+        i: r.i, name: maskName(r.nm), sh: r.sh, rt: r.rt,
         org: campOf(r.i).org, camp: campOf(r.i).id,
         sex: bn.sex, born: bn.ymd, age: bn.age,
         tel: SAVED.tel[r.i] || '',
@@ -319,7 +332,33 @@
   }
 
   var LIST = null;
-  APP.list = function () { if (!LIST) LIST = build(); return LIST; };
+  /* 시연용으로 한 명 더 — 거주 가능성 높은 순에서 늘 맨 위에 온다 */
+  var PINNED = {
+    i: 9001, pin: true, name: '김*주', sh: 3345804, rt: 1.3383,
+    org: (CX.meeting && CX.meeting.org) || '큐더스전자', camp: 'c1',
+    sex: '여성', born: '1999-08-01', age: 26, tel: '',
+    zip: '07327', addr: '서울특별시 영등포구 여의대방로 383 여의도자이 103동 1802호',
+    area: '서울특별시 영등포구 여의도동', lat: 37.52142, lng: 126.92481,
+    gb: '개인', bld: '집합건물',
+    live: { k: 'high', nm: '거주 가능성 높음' }, st: 'plan',
+    memo: '', visit: '', at: '', more: 0
+  };
+  PINNED.addrs = [{ zip: PINNED.zip, full: PINNED.addr, short: PINNED.area,
+    lat: PINNED.lat, lng: PINNED.lng, live: PINNED.live, other: false }];
+
+  APP.list = function () {
+    if (!LIST) {
+      LIST = build();
+      var p = PINNED;
+      p.st = (SAVED.st[p.i] || p.st);
+      p.tel = (SAVED.tel[p.i] || p.tel);
+      p.memo = (SAVED.memo[p.i] || p.memo);
+      p.visit = (SAVED.visit[p.i] || p.visit);
+      p.at = (SAVED.at[p.i] || p.at);
+      LIST.unshift(p);
+    }
+    return LIST;
+  };
   APP.find = function (i) {
     var out = null;
     APP.list().forEach(function (x) { if (String(x.i) === String(i)) out = x; });
