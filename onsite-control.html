@@ -4719,7 +4719,7 @@ document.addEventListener('click',function(e){
   [['btnBeacon', 'bcnOvl'], ['btnNoVote', 'nvOvl'], ['btnNotice', 'ntcOvl']].forEach(function (p) {
     var b = $(p[0]); if (b) b.addEventListener('click', function () { open(p[1]); });
   });
-  var pause = $('btnPause'); if (pause) pause.addEventListener('click', function () { setDly('postpone'); $('dlyBody').value = ''; open('dlyOvl'); });
+  var pause = $('btnPause'); if (pause) pause.addEventListener('click', function () { setDly('recess'); $('dlyBody').value = ''; open('dlyOvl'); });
   /* 표결이 다 끝났으면 확인만, 남은 의안이 있으면 체크까지 받는다 */
   var cls = $('btnClose'); if (cls) cls.addEventListener('click', function () {
     var left = (window.CX && CX.votingUnits || []).some(function (no) {
@@ -4865,7 +4865,7 @@ document.addEventListener('click',function(e){
     var d = new Date(); d.setDate(d.getDate() + 7);
     $('dlyDate').value = d.toISOString().slice(0, 10);
   })();
-  setDly('postpone');
+  setDly('recess');
   /* 팝업을 다시 열 때마다 연기 가능 여부를 다시 본다 */
   new MutationObserver(function () { if ($('dlyOvl').classList.contains('on')) setDly(dlyV); })
     .observe($('dlyOvl'), { attributes: true, attributeFilter: ['class'] });
@@ -5342,7 +5342,8 @@ document.addEventListener('click',function(e){
   function start(why, at) {
     startAt = Date.now();
     endAt = at ? at.getTime() : (startAt + DEFAULT_MIN * 60000);
-    if (endAt <= startAt) endAt = startAt + DEFAULT_MIN * 60000;
+    /* 모달의 기본 날짜가 한참 뒤일 수 있다 — 3시간을 넘으면 시연용 기본값으로 본다 */
+    if (endAt <= startAt || endAt - startAt > 3 * 3600000) endAt = startAt + DEFAULT_MIN * 60000;
     document.getElementById('ocrcAt').textContent = ampm(new Date(endAt));
     document.getElementById('ocrcWhy').textContent = why || '현장 참석자 출입이 지연되고 있어, 잠시 주주총회를 정회합니다.';
 
