@@ -1,0 +1,99 @@
+{
+  "version": "3.0",
+  "lastUpdated": "2026-09-18T12:02:22.958Z",
+  "activeFeatures": [
+    "attendee-cols"
+  ],
+  "primaryFeature": "attendee-cols",
+  "features": {
+    "attendee-cols": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-09-18T12:02:12.181Z",
+        "lastUpdated": "2026-09-18T12:02:22.955Z"
+      },
+      "lastFile": "C:\\Users\\kkp\\Documents\\Claude\\Projects\\시연용\\conexus-demo\\.claude\\worktrees\\attendee-cols\\em-attendee.js"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-09-18T11:57:12.915Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-09-18T12:02:22.958Z"
+  },
+  "history": [
+    {
+      "timestamp": "2026-09-18T12:02:12.185Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:14.522Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:15.536Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:16.667Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:17.906Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:19.331Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:20.429Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-09-18T12:02:22.958Z",
+      "feature": "attendee-cols",
+      "phase": "do",
+      "action": "updated"
+    }
+  ],
+  "stateMachine": {
+    "defaultWorkflow": "default",
+    "activeWorkflows": {},
+    "totalTransitions": 0
+  },
+  "automation": {
+    "globalLevel": 2,
+    "trustScore": 40,
+    "pendingApprovals": 0,
+    "lastGateResult": null
+  },
+  "team": {
+    "enabled": true,
+    "stateFile": ".bkit/runtime/agent-state.json",
+    "eventsFile": ".bkit/runtime/agent-events.jsonl"
+  }
+}

@@ -1,0 +1,6 @@
+# 100MB 넘는 원본 영상 — GitHub 업로드 한도 초과라 저장소에 올리지 않는다
+kudoselectric.mp4
+
+# 작업 중 생기는 것들
+.DS_Store
+Thumbs.db

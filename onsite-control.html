@@ -1674,17 +1674,16 @@
 </div>
 
 <div class="prn" id="prNoti"></div>
-<!-- 총회 지연 — 연기 · 속행 · 정회 · 휴회 (연기·속행은 보통결의 표결을 새로 만든다) -->
+<!-- 주주총회 중지 — 정회 · 연기 · 속행 (연기·속행은 보통결의 표결을 새로 만든다) -->
 <div class="ovl" id="dlyOvl">
   <div class="dlg" style="width:480px">
     <button class="dlg-x" id="dlyClose" type="button"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="dlg-h"><div class="tt">총회 지연</div><div class="ds">총회 진행을 연기 · 속행 · 정회 · 휴회할 수 있습니다. 처리 방식을 선택하세요.</div></div>
+    <div class="dlg-h"><div class="tt">주주총회 중지</div><div class="ds">주주총회 진행 상황에 맞는 처리 방식을 선택해 주세요.</div></div>
     <div class="dlg-c">
       <div class="dlg-tabs dly-tabs" id="dlyTabs">
-        <button type="button" class="on" data-v="postpone">연기</button>
+        <button type="button" class="on" data-v="recess">정회</button>
+        <button type="button" data-v="postpone">연기</button>
         <button type="button" data-v="continue">속행</button>
-        <button type="button" data-v="recess">정회</button>
-        <button type="button" data-v="adjourn">휴회</button>
       </div>
       <div class="alrt info" id="dlyInfo"><div class="fx"><span class="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span><div class="ab"><div class="at"></div><div class="ad"></div></div></div></div>
       <div class="dlg-field" id="dlyWhenF">
@@ -1706,9 +1705,9 @@
         </div>
       </div>
       <div class="dlg-field">
-        <div class="lb">사유 입력</div>
+        <div class="lb">공지 사유</div>
         <div class="am-tbox"><textarea id="dlyBody" maxlength="280" placeholder="사유를 입력 하세요."></textarea><div class="cnt">0/280</div></div>
-        <div class="dlg-hint">해당 사유입력 건은 실시간 공지와 함께 전자출석 주주에게 문자로 발송됩니다.</div>
+        <div class="dlg-hint">입력한 사유는 주주총회 시청 화면에 실시간 공지됩니다.</div>
       </div>
       <div class="alrt destructive" id="dlyWarn" style="display:none"><div class="fx"><span class="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span><div class="ab"><div class="at"></div><div class="ad"></div></div></div></div>
     </div>
@@ -4440,7 +4439,7 @@ function toggleMute(id){
   });
   /* 의사진행 동의 — 수정안 등록 대신 총회 지연 흐름으로 보낸다 */
   var PRMAP={'총회 연기':'postpone','총회 속행':'continue','정회 요청':'recess',
-             '심의 중단 요청':'recess','심의 재개 요청':'continue','휴회 요청':'adjourn'};
+             '심의 중단 요청':'recess','심의 재개 요청':'continue'};
   function prKind(amtype){
     var t=String(amtype||'').replace(/^의사진행\s*·\s*/,'').trim();
     return /^의사진행/.test(amtype||'') ? (PRMAP[t]||null) : null;
@@ -4761,37 +4760,33 @@ document.addEventListener('click',function(e){
   tabs('bcnTabs');
   tabs('nvTabs', function (v) { $('nvWarn').style.display = v === 'no' ? '' : 'none'; });
 
-  /* 총회 지연 — 연기 · 속행 · 정회 · 휴회.
+  /* 주주총회 중지 — 정회 · 연기 · 속행 (Figma 18672:140212 · 140486 · 18518:187303).
      연기·속행은 의장 단독으로 못 정하고 보통결의 표결을 새로 만들어 물어야 한다(수정안 표결과 같은 절차).
-     정회·휴회는 재개 시간을 정해 멈추기만 하므로 표결 없이 바로 처리한다. */
+     정회는 재개 시간을 정해 멈추기만 하므로 표결 없이 바로 처리한다. */
   var DLY = {
     postpone: { nm: '연기', vote: 1, tbd: 1, warn: 1,
-      infoT: '연기 상정 조건',
-      info: '1호 의안 표결 전에만 가능합니다. 연기하면 새로운 주주총회로 다시 열리며, 이번 총회의 사전 의결권행사는 모두 무효가 됩니다.',
+      infoT: '',
+      info: '표결 완료된 의안이 없으면 주주총회를 다른 날로 연기합니다. 연기 일시는 추후 [주주총회 설정]에서 설정할 수 있습니다.',
       warnT: '되돌릴 수 없는 처리', warnD: '총회를 연기하면 진행 중인 안건 표결이 종료되며, 되돌릴 수 없습니다.',
       title: '주주총회 연기의 건', body: '금일 주주총회를 연기하고, 추후 새로 소집하는 주주총회에서 의안을 다시 상정하는 건.',
       alert: '연기가 가결되면 이번 총회의 사전 의결권행사는 모두 무효 처리됩니다.',
       note: ['사전 의결권 무효: 새로운 주주총회로 다시 열리므로 사전 의결권행사 내역은 효력을 잃습니다.',
              '상정 제한: 1호 의안 표결이 시작된 뒤에는 연기를 상정할 수 없습니다.'],
-      ck: '위 내용을 확인했으며, 연기 표결을 상정합니다.', ok: '다음', toast: '연기 표결을 상정했습니다.' },
+      ck: '위 내용을 확인했으며, 연기 표결을 상정합니다.', ok: '표결 내용 확인', toast: '연기 표결을 상정했습니다.' },
     'continue': { nm: '속행', vote: 1, tbd: 1,
-      infoT: '속행 처리 범위',
-      info: '지금까지 표결을 마감한 의안은 그대로 유효하고, 이후 의안 진행만 종료합니다. 같은 주주총회로 다시 열립니다.',
+      infoT: '',
+      info: '완료된 표결 결과는 유지하고, 남은 의안을 다른 날 이어서 진행합니다. 속행 일시는 추후 [주주총회 설정]에서 설정할 수 있습니다.',
       title: '주주총회 속행의 건', body: '금일 의사를 여기서 마치고, 남은 의안은 속행 기일에 이어서 진행하는 건.',
       alert: '마감한 의안의 표결 결과는 유지되고, 남은 의안은 속행 기일로 넘어갑니다.',
       note: ['표결 결과 유지: 이미 표결을 마감한 의안의 결과는 그대로 유효합니다.',
              '사전 의결권 유효: 같은 주주총회이므로 사전 의결권행사 내역은 그대로 유효합니다.'],
-      ck: '위 내용을 확인했으며, 속행 표결을 상정합니다.', ok: '다음', toast: '속행 표결을 상정했습니다.' },
+      ck: '위 내용을 확인했으며, 속행 표결을 상정합니다.', ok: '표결 내용 확인', toast: '속행 표결을 상정했습니다.' },
     recess:   { nm: '정회', when: 1,
       infoT: '정회 안내',
       info: '재개 예정 시간을 정하고 총회를 잠시 멈춥니다. 같은 주주총회로 이어집니다.',
       ck: '위 내용으로, 총회를 정회 합니다.', ok: '정회 시작', toast: '주주총회 정회를 시작합니다.' },
-    adjourn:  { nm: '휴회', when: 1,
-      infoT: '휴회 안내',
-      info: '재개 예정 시간을 정하고 총회를 잠시 멈춥니다.',
-      ck: '위 내용으로, 총회를 휴회 합니다.', ok: '휴회 시작', toast: '주주총회 휴회를 시작합니다.' }
   };
-  var dlyV = 'postpone';
+  var dlyV = 'recess';
   /* 연기는 제1호 표결이 시작되기 전에만 상정할 수 있다 */
   function canPostpone() {
     var oc = window.OC; if (!oc) return true;
@@ -4812,7 +4807,7 @@ document.addEventListener('click',function(e){
     $('dlyInfo').className = 'alrt info';
     alertSet('dlyInfo', m.infoT || '', m.info || '');
     $('dlyWhenF').style.display = '';
-    $('dlyWhenLb').textContent = m.vote ? '재개 일자 · 시간 (선택)' : '재개 예정 일자 · 시간';
+    $('dlyWhenLb').textContent = m.vote ? (m.nm + ' 일시(선택)') : '재개 예정 일자 · 시간';
     $('dlyTbd').style.display = m.tbd ? '' : 'none';
     if (!m.tbd) $('dlyTbd').classList.remove('on');
     $('dlyVoteF').style.display = m.vote ? 'flex' : 'none';
@@ -4847,7 +4842,7 @@ document.addEventListener('click',function(e){
     dlyOkSync();
   }
   var dlyBlocked = false;
-  /* 표결 건은 다음 화면에서 확인 · 정회/휴회는 하단 동의 체크를 켜야 열린다 */
+  /* 표결 건은 다음 화면에서 확인 · 정회는 하단 동의 체크를 켜야 열린다 */
   function dlyOkSync() {
     var m = DLY[dlyV], ck = document.querySelector('#dlyOvl .dlg-f .ckrow');
     $('dlyOk').disabled = dlyBlocked || (!m.vote && !ck.classList.contains('on'));
@@ -4896,7 +4891,7 @@ document.addEventListener('click',function(e){
     var t = String(x.amtype || ''); if (!/^의사진행/.test(t)) return false;
     var k = t.replace(/^의사진행\s*·\s*/, '').trim();
     var MAP = { '총회 연기': 'postpone', '총회 속행': 'continue', '정회 요청': 'recess',
-                '심의 중단 요청': 'recess', '심의 재개 요청': 'continue', '휴회 요청': 'adjourn' };
+                '심의 중단 요청': 'recess', '심의 재개 요청': 'continue' };
     if (!MAP[k]) return false;
     openDelayFor(MAP[k], x.name, k, x.q || x.r || '');
     return true;
@@ -5093,6 +5088,319 @@ document.addEventListener('click',function(e){
     say((m ? m[1] : '해당 의안') + '를 원안과 수정안으로 나눴습니다.');
   });
   /* 총회 종료는 폐회 화면으로 넘어가므로 토스트를 띄우지 않는다 */
+})();
+</script>
+<style>
+/* 개회사 · 폐회사 — 의안 리스트 맨 위·맨 아래 카드와 가운데 송출 패널 (Figma 19433:229973 · 19821:316326) */
+#agTree .arow.ocsp{min-height:44px;display:flex;align-items:center;gap:8px}
+#agTree .arow.ocsp .acat{flex:1;min-width:0}
+#agTree .arow.ocsp .ocsp-b{flex:none}
+.ocsp-b{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;
+  font-size:12px;line-height:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;
+  background:var(--muted);color:var(--muted-fg)}
+.ocsp-b.done{background:var(--blue100);color:var(--blue700)}
+.ocsp-pane{display:flex;flex-direction:column;gap:12px;height:100%}
+.ocsp-h{display:flex;align-items:center;gap:8px}
+.ocsp-h i{font-size:18px;color:var(--fg)}
+.ocsp-h .t{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.ocsp-sub{font-size:12px;line-height:16px;letter-spacing:-.01em;color:var(--muted-fg)}
+.ocsp-tpl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ocsp-tpl .lb{font-size:13px;font-weight:500;color:var(--fg)}
+.ocsp-tpl select{height:32px;width:267px;max-width:100%;padding:0 10px;border:1px solid var(--border);
+  border-radius:var(--r-md);background:#fff;font-family:inherit;font-size:13px;letter-spacing:inherit;color:var(--fg)}
+.ocsp-meta{margin-left:auto;display:flex;align-items:center;gap:8px;
+  font-size:12px;line-height:16px;letter-spacing:-.01em;color:var(--muted-fg)}
+.ocsp-edit{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-md);
+  background:#fff;font-family:inherit;font-size:13px;font-weight:500;color:var(--fg);cursor:pointer}
+.ocsp-edit:hover{background:var(--muted)}
+.ocsp-body{flex:1;min-height:0;overflow:auto;border:1px solid var(--border);border-radius:12px;
+  padding:20px;background:#fff;font-size:14px;line-height:1.9;letter-spacing:-.01em;color:var(--fg)}
+.ocsp-body p{margin:0 0 14px}
+.ocsp-body p:last-child{margin-bottom:0}
+.ocsp-body b{font-weight:600;color:var(--blue700)}
+.ocsp-f{display:flex;justify-content:flex-end}
+.ocsp-send{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border:none;
+  border-radius:var(--r-md);background:var(--ink);color:#fafafa;font-family:inherit;
+  font-size:13px;font-weight:500;letter-spacing:inherit;cursor:pointer}
+.ocsp-send i{font-size:16px}
+.ocsp-send[disabled]{opacity:.5;cursor:default}
+</style>
+<script>
+/* 개회사 · 폐회사 — 의안 리스트의 맨 위와 맨 아래에 두고, 고르면 가운데가 대본 송출 패널로 바뀐다.
+   기존 의안 카드를 고르면 원래 패널로 돌아온다. */
+(function () {
+  var tree = document.getElementById('agTree');
+  var body = document.querySelector('.cpanel .cbody');
+  if (!tree || !body) return;
+
+  var MT = (window.CX && CX.meeting && CX.meeting.name) || '제10기 정기주주총회';
+  var SP = {
+    open: {
+      nm: '개회사', tpl: '개회사',
+      html: '<p>지금부터 <b>' + MT + '</b>를 개최하겠습니다.</p>'
+        + '<p>본 총회에 출석한 주주의 주식수는 의결권이 있는 발행주식총수의 과반수에 해당하므로, '
+        + '상법 및 정관에 따라 본 총회가 적법하게 성립되었음을 선언합니다.</p>'
+        + '<p>이어서 오늘 회의에서 상정된 의안을 순서대로 심의하겠습니다.</p>'
+    },
+    close: {
+      nm: '폐회사', tpl: '폐회사',
+      html: '<p>이것으로 오늘 상정된 모든 의안의 심의와 표결을 마쳤습니다.</p>'
+        + '<p>바쁘신 일정 중에도 현장과 온라인으로 총회에 참석해 주시고, '
+        + '당사에 아낌없는 성원을 보내주신 주주 여러분께 진심으로 감사드립니다.</p>'
+        + '<p>임직원 일동은 주주 여러분의 기대에 부응할 수 있도록 기업가치 제고와 '
+        + '지속 가능한 성장을 위해 최선의 노력을 다하겠습니다.</p>'
+        + '<p>이상으로 <b>' + MT + '</b>를 모두 마치겠습니다. 폐회를 선언합니다.</p>'
+    }
+  };
+  var sent = { open: false, close: false };
+
+  /* 좌측 카드 */
+  function cardHTML(k) {
+    return '<div class="arow selnode ocsp" data-sp="' + k + '">'
+      + '<div class="acat"><span class="anm">' + SP[k].nm + '</span></div>'
+      + '<span class="ocsp-b" data-spb="' + k + '">송출전</span></div>';
+  }
+  tree.insertAdjacentHTML('afterbegin', cardHTML('open'));
+  tree.insertAdjacentHTML('beforeend', cardHTML('close'));
+
+  /* 가운데 패널 */
+  var pane = document.createElement('div');
+  pane.className = 'cpane';
+  pane.setAttribute('data-cp', 'sp');
+  pane.innerHTML =
+    '<div class="ocsp-pane">'
+    + '<div class="ocsp-h"><i class="ph ph-file-text"></i><span class="t" id="ocspT">개회사</span>'
+    + '<span class="ocsp-b" id="ocspB">송출전</span></div>'
+    + '<div class="ocsp-sub" id="ocspSub">의장 화면으로 개회사 템플릿을 송출합니다</div>'
+    + '<div class="ocsp-tpl"><span class="lb">템플릿</span>'
+    + '<select id="ocspSel"><option>개회사</option></select>'
+    + '<span class="ocsp-meta">최종 수정 2026-07-17 15:58 · 박지용'
+    + '<button class="ocsp-edit" type="button" id="ocspEdit">편집</button></span></div>'
+    + '<div class="ocsp-body" id="ocspBody"></div>'
+    + '<div class="ocsp-f"><button class="ocsp-send" type="button" id="ocspSend">'
+    + '<i class="ph ph-paper-plane-tilt"></i>의장 화면 송출</button></div>'
+    + '</div>';
+  body.appendChild(pane);
+
+  var cur = null;
+  function paintBadge(k) {
+    var done = sent[k];
+    document.querySelectorAll('[data-spb="' + k + '"]').forEach(function (b) {
+      b.textContent = done ? '송출완료' : '송출전';
+      b.classList.toggle('done', done);
+    });
+  }
+  function open(k) {
+    cur = k;
+    var m = SP[k];
+    document.getElementById('ocspT').textContent = m.nm;
+    document.getElementById('ocspSub').textContent = '의장 화면으로 ' + m.nm + ' 템플릿을 송출합니다';
+    document.getElementById('ocspSel').innerHTML = '<option>' + m.tpl + '</option>';
+    document.getElementById('ocspBody').innerHTML = m.html;
+    var b = document.getElementById('ocspB');
+    b.textContent = sent[k] ? '송출완료' : '송출전';
+    b.classList.toggle('done', sent[k]);
+    document.querySelectorAll('.cpanel .cpane').forEach(function (p) {
+      p.classList.toggle('on', p.getAttribute('data-cp') === 'sp');
+    });
+  }
+  function back() {
+    if (!cur) return;
+    cur = null;
+    document.querySelectorAll('.cpanel .cpane').forEach(function (p) {
+      p.classList.toggle('on', p.getAttribute('data-cp') === 'op');
+    });
+  }
+
+  tree.addEventListener('click', function (e) {
+    var n = e.target.closest('.selnode');
+    if (!n || !tree.contains(n)) return;
+    if (n.dataset.sp) open(n.dataset.sp); else back();
+  });
+
+  document.getElementById('ocspEdit').addEventListener('click', function () {
+    if (window.cxToast) cxToast('템플릿 편집은 템플릿 관리에서 합니다.');
+  });
+  document.getElementById('ocspSend').addEventListener('click', function () {
+    if (!cur) return;
+    sent[cur] = true;
+    paintBadge(cur);
+    var b = document.getElementById('ocspB');
+    b.textContent = '송출완료'; b.classList.add('done');
+    if (window.cxToast) cxToast(SP[cur].nm + '를 의장 화면으로 송출했습니다.');
+  });
+})();
+</script>
+<style>
+/* 정회 — 가운데 패널 카운트다운 (Figma 18518:187303 · 18921:281725) */
+.ocrc-pane{display:flex;flex-direction:column;gap:12px;height:100%}
+.ocrc-h{display:flex;align-items:center;gap:8px}
+.ocrc-h .t{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.ocrc-tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;
+  background:var(--red50);color:var(--red600);font-size:12px;line-height:16px;font-weight:500;letter-spacing:-.01em}
+.ocrc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;
+  padding:0 12px;border-radius:var(--r-md);background:var(--red50)}
+.ocrc-live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;color:var(--red600);font-variant-numeric:tabular-nums}
+.ocrc-live i{width:8px;height:8px;border-radius:9999px;background:var(--red600);animation:ocrcBlink 1.4s infinite}
+@keyframes ocrcBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.ocrc-resume{height:28px;padding:0 12px;border:none;border-radius:var(--r-md);background:var(--ink);
+  color:#fafafa;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:inherit;cursor:pointer}
+.ocrc-timer{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:24px}
+.ocrc-timer .lb{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--muted-fg)}
+.ocrc-timer .big{font-size:64px;line-height:72px;font-weight:600;letter-spacing:-.02em;color:var(--fg);
+  font-variant-numeric:tabular-nums}
+.ocrc-info{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--muted);padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px}
+.ocrc-info .r{display:flex;gap:12px;font-size:13px;line-height:20px;letter-spacing:-.01em;color:var(--fg)}
+.ocrc-info .r b{flex:none;width:72px;font-weight:500;color:var(--muted-fg)}
+.ocrc-f{display:flex;justify-content:flex-end}
+.ocrc-ext{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;
+  font-family:inherit;font-size:13px;font-weight:500;letter-spacing:inherit;color:var(--fg);cursor:pointer}
+.ocrc-ext:hover{background:var(--muted)}
+/* 좌측 생중계 썸네일 자리의 정회 안내 카드 */
+.ocrc-vid{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;background:#000;color:#fff;text-align:center;padding:16px}
+.ocrc-vid .t{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ocrc-vid .d{font-size:13px;color:rgba(255,255,255,.72);letter-spacing:-.01em}
+/* 좌측 리스트의 정회 이력 카드 */
+#agTree .arow.ocrc-card .acat{display:flex;align-items:center;gap:6px}
+#agTree .arow.ocrc-card .ocrc-sub{margin-top:4px;font-size:12px;line-height:16px;
+  letter-spacing:-.01em;color:var(--muted-fg)}
+</style>
+<script>
+/* 정회 — '주주총회 중지' 모달에서 정회를 시작하면 가운데 패널이 카운트다운으로 바뀐다.
+   경과 타이머(정회중)와 잔여 타이머(재개까지 남은시간)가 함께 돈다. 재개하면 이력 카드만 남는다. */
+(function () {
+  var tree = document.getElementById('agTree');
+  var body = document.querySelector('.cpanel .cbody');
+  var ok = document.getElementById('dlyOk');
+  if (!tree || !body || !ok) return;
+
+  var MT = (window.CX && CX.meeting && CX.meeting.name) || '제10기 정기주주총회';
+  var DEFAULT_MIN = 10;                 /* 재개 일시를 안 적으면 10분 뒤로 본다 */
+
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function hms(sec) {
+    if (sec < 0) sec = 0;
+    return two(Math.floor(sec / 3600)) + ':' + two(Math.floor(sec / 60) % 60) + ':' + two(sec % 60);
+  }
+  function ampm(d) {
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + '시 ' + m + '분';
+  }
+  function dur(ms) {
+    var m = Math.max(1, Math.round(ms / 60000));
+    return m >= 60 ? (Math.floor(m / 60) + '시간 ' + (m % 60) + '분') : (m + '분');
+  }
+
+  /* 가운데 패널 */
+  var pane = document.createElement('div');
+  pane.className = 'cpane';
+  pane.setAttribute('data-cp', 'rc');
+  pane.innerHTML =
+    '<div class="ocrc-pane">'
+    + '<div class="ocrc-h"><span class="ocrc-tag">정회</span><span class="t">주주총회 정회</span></div>'
+    + '<div class="ocrc-bar"><span class="ocrc-live"><i></i>정회중 <span id="ocrcUp">00:00:00</span></span>'
+    + '<button class="ocrc-resume" type="button" id="ocrcResume">주총 재개</button></div>'
+    + '<div class="ocrc-timer"><span class="lb">재개까지 남은시간</span>'
+    + '<span class="big" id="ocrcDown">00:00:00</span></div>'
+    + '<div class="ocrc-info"><div class="r"><b>재개 예정</b><span id="ocrcAt">-</span></div>'
+    + '<div class="r"><b>공지 사유</b><span id="ocrcWhy">-</span></div></div>'
+    + '<div class="ocrc-f"><button class="ocrc-ext" type="button" id="ocrcExt">시간 연장 설정</button></div>'
+    + '</div>';
+  body.appendChild(pane);
+
+  var startAt = null, endAt = null, tick = null, card = null;
+
+  function paint() {
+    var now = Date.now();
+    document.getElementById('ocrcUp').textContent = hms(Math.floor((now - startAt) / 1000));
+    document.getElementById('ocrcDown').textContent = hms(Math.ceil((endAt - now) / 1000));
+  }
+
+  function vidOn() {
+    var box = document.querySelector('.ivid');
+    if (!box || box.querySelector('.ocrc-vid')) return;
+    var d = document.createElement('div');
+    d.className = 'ocrc-vid';
+    d.innerHTML = '<span class="t">' + MT + '</span><span class="d">정회 중 입니다.</span>';
+    box.appendChild(d);
+  }
+  function vidOff() {
+    var d = document.querySelector('.ivid .ocrc-vid');
+    if (d) d.parentNode.removeChild(d);
+  }
+
+  function show(cp) {
+    document.querySelectorAll('.cpanel .cpane').forEach(function (p) {
+      p.classList.toggle('on', p.getAttribute('data-cp') === cp);
+    });
+  }
+
+  function start(why, at) {
+    startAt = Date.now();
+    endAt = at ? at.getTime() : (startAt + DEFAULT_MIN * 60000);
+    if (endAt <= startAt) endAt = startAt + DEFAULT_MIN * 60000;
+    document.getElementById('ocrcAt').textContent = ampm(new Date(endAt));
+    document.getElementById('ocrcWhy').textContent = why || '현장 참석자 출입이 지연되고 있어, 잠시 주주총회를 정회합니다.';
+
+    card = document.createElement('div');
+    card.className = 'arow ocrc-card';
+    card.innerHTML = '<div class="acat"><span class="ocrc-tag">정회</span>'
+      + '<span class="anm">주주총회 정회</span>'
+      + '<span style="margin-left:auto" class="ocrc-tag ocrc-cb">정회중</span></div>'
+      + '<div class="ocrc-sub ocrc-cs">재개 예정 : ' + ampm(new Date(endAt)) + '</div>';
+    tree.insertBefore(card, tree.firstChild);
+
+    vidOn();
+    show('rc');
+    paint();
+    tick = setInterval(paint, 1000);
+  }
+
+  function resume() {
+    if (!tick) return;
+    clearInterval(tick); tick = null;
+    var now = Date.now();
+    if (card) {
+      var b = card.querySelector('.ocrc-cb');
+      b.textContent = '종료';
+      b.style.background = 'var(--muted)';
+      b.style.color = 'var(--muted-fg)';
+      card.querySelector('.ocrc-cs').textContent =
+        ampm(new Date(startAt)) + ' - ' + ampm(new Date(now)) + ' · 총 ' + dur(now - startAt);
+    }
+    vidOff();
+    show('op');
+    if (window.cxToast) cxToast('주주총회를 재개했습니다.');
+  }
+
+  document.getElementById('ocrcResume').addEventListener('click', resume);
+  document.getElementById('ocrcExt').addEventListener('click', function () {
+    if (!tick) return;
+    endAt += 10 * 60000;
+    document.getElementById('ocrcAt').textContent = ampm(new Date(endAt));
+    if (card) card.querySelector('.ocrc-cs').textContent = '재개 예정 : ' + ampm(new Date(endAt));
+    paint();
+    if (window.cxToast) cxToast('재개 예정 시간을 10분 연장했습니다.');
+  });
+
+  /* 모달의 '정회 시작'을 누르면 이어서 실행된다(기존 처리 뒤에 붙는다) */
+  ok.addEventListener('click', function () {
+    if (this.disabled || tick) return;
+    var tab = document.querySelector('#dlyTabs button.on');
+    if (!tab || tab.dataset.v !== 'recess') return;
+    var d = document.getElementById('dlyDate'), t = document.getElementById('dlyTime');
+    var at = null;
+    if (d && d.value) {
+      var hm = String((t && t.value) || '').split(':');
+      at = new Date(d.value + 'T' + two(+hm[0] || 0) + ':' + two(+hm[1] || 0) + ':00');
+      if (isNaN(at.getTime())) at = null;
+    }
+    start((document.getElementById('dlyBody') || {}).value, at);
+  });
 })();
 </script>
 </body>
